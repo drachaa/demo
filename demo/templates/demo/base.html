@@ -1,0 +1,55 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Корочки.есть</title>
+    <link rel="stylesheet" href="{% static 'demo/css/bootstrap.min.css' %}">
+
+    <style>
+        main input, main select, main textarea {
+            max-width: 100%;
+            box-sizing: border-box;
+        }
+
+        .errorlist {
+            color: red;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar navbar-dark bg-primary">
+        <div class="container gap-2">
+
+            <a class="navbar-brand" href="{% url 'card_list' %}">
+                Корочки.есть
+            </a>
+
+            {% if user.is_authenticated %}
+
+                <a class="btn btn-light" href="{% url 'card_create' %}">
+                    Новая заявка
+                </a>
+
+                <form method="post" action="{% url 'logout' %}">
+                    {% csrf_token %}
+                    <button class="btn btn-light" type="submit">
+                        Выход
+                    </button>
+                </form>
+
+            {% endif %}
+
+        </div>
+    </nav>
+
+    <main class="container py-3">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <script src="{% static 'demo/js/bootstrap.bundle.min.js' %}"></script>
+</body>
+</html>

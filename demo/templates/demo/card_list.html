@@ -1,0 +1,85 @@
+{% extends "demo/base.html" %}
+{% load static %}
+
+{% block content %}
+
+<h1 class="h3 mb-3">Мои заявки</h1>
+
+<!-- Слайдер -->
+<div id="slider" class="carousel slide mb-3"
+     data-bs-ride="carousel" data-bs-interval="3000">
+
+    <div class="carousel-inner">
+
+        <div class="carousel-item active">
+            <div class="ratio ratio-16x9">
+                <img src="{% static 'demo/images/1.webp' %}"
+                     class="object-fit-cover" alt="Изображение 1">
+            </div>
+        </div>
+
+        <div class="carousel-item">
+            <div class="ratio ratio-16x9">
+                <img src="{% static 'demo/images/2.webp' %}"
+                     class="object-fit-cover" alt="Изображение 2">
+            </div>
+        </div>
+
+        <div class="carousel-item">
+            <div class="ratio ratio-16x9">
+                <img src="{% static 'demo/images/3.webp' %}"
+                     class="object-fit-cover" alt="Изображение 3">
+            </div>
+        </div>
+
+        <div class="carousel-item">
+            <div class="ratio ratio-16x9">
+                <img src="{% static 'demo/images/4.webp' %}"
+                     class="object-fit-cover" alt="Изображение 4">
+            </div>
+        </div>
+
+    </div>
+
+    <button class="carousel-control-prev" type="button"
+            data-bs-target="#slider" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+        <span class="visually-hidden">Назад</span>
+    </button>
+
+    <button class="carousel-control-next" type="button"
+            data-bs-target="#slider" data-bs-slide="next">
+        <span class="carousel-control-next-icon"></span>
+        <span class="visually-hidden">Вперед</span>
+    </button>
+
+</div>
+
+<!-- Заявки -->
+{% for card in cards %}
+
+    <div class="card card-body mb-3">
+
+        <h2 class="h5">{{ card.get_title_display }}</h2>
+
+        <p>Дата: {{ card.data|date:"d.m.Y" }}</p>
+        <p>Оплата: {{ card.get_payments_display }}</p>
+        <p>Статус: {{ card.get_status_display }}</p>
+
+        {% if card.review %}
+            <p>Отзыв: {{ card.review }}</p>
+        {% elif card.status == "complited" %}
+            <a class="btn btn-primary" href="{% url 'review' card.id %}">
+                Оставить отзыв
+            </a>
+        {% endif %}
+
+    </div>
+
+{% empty %}
+
+    <p>У вас пока нет заявок.</p>
+
+{% endfor %}
+
+{% endblock %}
